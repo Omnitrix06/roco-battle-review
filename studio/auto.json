@@ -1,0 +1,793 @@
+{
+ "names": [
+  "电球咩咩",
+  "绒光优优",
+  "飞飞钥",
+  "岚鸟（春天的样子）",
+  "克莱因龙",
+  "尖嘴狐仙",
+  "水灵",
+  "荆棘电环",
+  "冰钻布鲁斯",
+  "火羽",
+  "彩蝶鲨",
+  "布灵布灵"
+ ],
+ "hp": [
+  354,
+  393,
+  543,
+  379,
+  391,
+  480,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "lead": [
+  5,
+  7
+ ],
+ "intro": 21.3,
+ "rows": [
+  {
+   "t": 25.3,
+   "p": 7,
+   "enter": true,
+   "skill": "速冻",
+   "slow": 2
+  },
+  {
+   "t": 32.6,
+   "p": 6,
+   "enter": true
+  },
+  {
+   "t": 38.1,
+   "p": 5,
+   "enter": true,
+   "skill": "焚烧烙印",
+   "clearMarks": true
+  },
+  {
+   "t": 38.1,
+   "p": 6,
+   "status": "灼烧",
+   "layers": 10
+  },
+  {
+   "t": 38.4,
+   "p": 5,
+   "energy": 7
+  },
+  {
+   "t": 40.1,
+   "p": 6,
+   "status": "冻结",
+   "layers": 2
+  },
+  {
+   "t": 41.3,
+   "p": 6,
+   "tick": 43,
+   "percent": 91.4,
+   "status": "灼烧",
+   "layers": 5,
+   "source": "持续扣血",
+   "prior": 100,
+   "fraction": 0.1
+  },
+  {
+   "t": 49.6,
+   "p": 6,
+   "enter": true,
+   "skill": "气泡",
+   "barSource": "生命读数",
+   "target": 5,
+   "damage": 124,
+   "count": 1,
+   "impact": 51.6,
+   "source": "飘字和血量差",
+   "before": 100.0,
+   "after": 74.17,
+   "skipHP": true,
+   "tolerance": 3.2
+  },
+  {
+   "t": 52.2,
+   "p": 5,
+   "enter": true,
+   "skill": "高温回火",
+   "barSource": "条长估计",
+   "frames": 4,
+   "target": 6,
+   "damage": 17,
+   "count": 1,
+   "impact": 53.6,
+   "source": "飘字",
+   "before": 91.4,
+   "after": 88.9,
+   "skipHP": false,
+   "tolerance": 5
+  },
+  {
+   "t": 53.6,
+   "p": 6,
+   "status": "冻结",
+   "layers": 4
+  },
+  {
+   "t": 59.3,
+   "p": 3,
+   "enter": true
+  },
+  {
+   "t": 63.4,
+   "p": 6,
+   "tick": 21,
+   "percent": 81.5,
+   "status": "灼烧",
+   "layers": 2,
+   "source": "持续扣血",
+   "prior": 88.9,
+   "fraction": 0.05
+  },
+  {
+   "t": 66.7,
+   "p": 3,
+   "enter": true,
+   "skill": "筛管奔流",
+   "barSource": "条长估计",
+   "frames": 6,
+   "target": 6,
+   "damage": 93,
+   "count": 1,
+   "impact": 69.1,
+   "source": "飘字",
+   "before": 81.5,
+   "after": 61.7,
+   "skipHP": false,
+   "tolerance": 5,
+   "reduction": 0.2,
+   "amount": 310
+  },
+  {
+   "t": 67.6,
+   "p": 6,
+   "enter": true,
+   "skill": "水泡盾",
+   "status": "强化",
+   "layers": 7
+  },
+  {
+   "t": 69.2,
+   "p": 3,
+   "energy": 7
+  },
+  {
+   "t": 71.5,
+   "p": 6,
+   "tick": 8,
+   "percent": 59.3,
+   "status": "灼烧",
+   "layers": 1,
+   "source": "持续扣血",
+   "prior": 61.7,
+   "fraction": 0.02
+  },
+  {
+   "t": 78.5,
+   "p": 9,
+   "enter": true
+  },
+  {
+   "t": 82.4,
+   "p": 3,
+   "enter": true,
+   "skill": "水刃",
+   "barSource": "场下精灵",
+   "frames": 6,
+   "target": 9,
+   "damage": 662,
+   "count": 1,
+   "impact": 82.9,
+   "source": "飘字",
+   "before": 100,
+   "after": 1,
+   "skipHP": true,
+   "tolerance": 1,
+   "trait": "顺风",
+   "amount": 344
+  },
+  {
+   "t": 82.9,
+   "p": 9,
+   "status": "不死鸟",
+   "layers": 1
+  },
+  {
+   "t": 82.9,
+   "p": 3,
+   "status": "灼烧",
+   "layers": 15
+  },
+  {
+   "t": 83.7,
+   "p": 3,
+   "health": 266,
+   "tick": 113,
+   "source": "额外扣血"
+  },
+  {
+   "t": 85.6,
+   "p": 3,
+   "energy": 3
+  },
+  {
+   "t": 90.0,
+   "p": 0,
+   "enter": true
+  },
+  {
+   "t": 94.4,
+   "p": 9,
+   "enter": true,
+   "skill": "高温回火",
+   "barSource": "生命读数",
+   "target": 0,
+   "damage": 28,
+   "count": 1,
+   "impact": 98.0,
+   "source": "血量差",
+   "before": 100.0,
+   "after": 92.09,
+   "skipHP": true,
+   "tolerance": 3.2,
+   "reduction": 0.5
+  },
+  {
+   "t": 94.9,
+   "p": 0,
+   "enter": true,
+   "skill": "风墙"
+  },
+  {
+   "t": 95.9,
+   "p": 0,
+   "energy": 8
+  },
+  {
+   "t": 96.0,
+   "p": 6,
+   "percent": 59,
+   "source": "场下精灵",
+   "barLoss": 182,
+   "prior": 100
+  },
+  {
+   "t": 102.0,
+   "p": 6,
+   "enter": true
+  },
+  {
+   "t": 113.9,
+   "p": 0,
+   "enter": true,
+   "skill": "闪击折返",
+   "barSource": "场下精灵",
+   "frames": 6,
+   "target": 6,
+   "damage": 87,
+   "count": 2,
+   "impact": 115.1,
+   "source": "飘字",
+   "before": 59,
+   "after": 0,
+   "skipHP": true,
+   "tolerance": 5
+  },
+  {
+   "t": 114.0,
+   "p": 0,
+   "energy": 3
+  },
+  {
+   "t": 123.4,
+   "p": 4,
+   "enter": true
+  },
+  {
+   "t": 123.4,
+   "p": 0,
+   "energy": 10,
+   "source": "快充"
+  },
+  {
+   "t": 127.4,
+   "p": 9,
+   "percent": 1,
+   "source": "场下精灵"
+  },
+  {
+   "t": 130.2,
+   "p": 8,
+   "enter": true
+  },
+  {
+   "t": 138.7,
+   "p": 2,
+   "enter": true
+  },
+  {
+   "t": 143.0,
+   "p": 8,
+   "enter": true,
+   "skill": "力量增效",
+   "status": "强化",
+   "layers": 1
+  },
+  {
+   "t": 144.4,
+   "p": 6,
+   "percent": 0,
+   "source": "场下精灵"
+  },
+  {
+   "t": 148.1,
+   "p": 2,
+   "enter": true,
+   "skill": "飞羽"
+  },
+  {
+   "t": 148.1,
+   "p": 8,
+   "status": "强化",
+   "layers": 0
+  },
+  {
+   "t": 148.9,
+   "p": 2,
+   "energy": 9
+  },
+  {
+   "t": 154.4,
+   "p": 8,
+   "enter": true,
+   "skill": "火焰冲锋",
+   "barSource": "生命读数",
+   "target": 2,
+   "damage": 287,
+   "count": 1,
+   "impact": 157.4,
+   "source": "血量差",
+   "before": 100.0,
+   "after": 47.15,
+   "skipHP": true,
+   "tolerance": 3.2
+  },
+  {
+   "t": 158.1,
+   "p": 2,
+   "enter": true,
+   "skill": "引燃"
+  },
+  {
+   "t": 158.1,
+   "p": 8,
+   "status": "灼烧",
+   "layers": 10
+  },
+  {
+   "t": 161.9,
+   "p": 8,
+   "tick": 138,
+   "percent": 61.7,
+   "status": "灼烧",
+   "layers": 5,
+   "source": "持续扣血",
+   "prior": 100,
+   "barLoss": 138
+  },
+  {
+   "t": 183.9,
+   "p": 7,
+   "enter": true
+  },
+  {
+   "t": 187.1,
+   "p": 2,
+   "energy": 7
+  },
+  {
+   "t": 187.7,
+   "p": 2,
+   "enter": true,
+   "skill": "风隐"
+  },
+  {
+   "t": 195.8,
+   "p": 4,
+   "enter": true
+  },
+  {
+   "t": 203.5,
+   "p": 4,
+   "enter": true,
+   "skill": "魔法增效",
+   "status": "强化",
+   "layers": 1
+  },
+  {
+   "t": 203.6,
+   "p": 8,
+   "percent": 60,
+   "source": "场下精灵",
+   "barLoss": 138,
+   "prior": 100
+  },
+  {
+   "t": 208.1,
+   "p": 7,
+   "enter": true,
+   "skill": "速冻",
+   "slow": 2
+  },
+  {
+   "t": 216.5,
+   "p": 8,
+   "enter": true
+  },
+  {
+   "t": 223.5,
+   "p": 8,
+   "enter": true,
+   "skill": "力量增效",
+   "status": "强化",
+   "layers": 1
+  },
+  {
+   "t": 228.8,
+   "p": 4,
+   "enter": true,
+   "skill": "绵里藏针",
+   "barSource": "场下精灵",
+   "frames": 6,
+   "target": 8,
+   "damage": 347,
+   "count": 1,
+   "impact": 231.9,
+   "source": "飘字",
+   "before": 60,
+   "after": 0,
+   "skipHP": true,
+   "tolerance": 5,
+   "amount": 255,
+   "powerAt": 241.6
+  },
+  {
+   "t": 229.0,
+   "p": 4,
+   "energy": 8
+  },
+  {
+   "t": 237.8,
+   "p": 10,
+   "enter": true
+  },
+  {
+   "t": 244.9,
+   "p": 10,
+   "enter": true,
+   "skill": "贮藏",
+   "status": "强化",
+   "layers": 1
+  },
+  {
+   "t": 246.9,
+   "p": 8,
+   "percent": 0,
+   "source": "场下精灵"
+  },
+  {
+   "t": 251.6,
+   "p": 4,
+   "enter": true,
+   "skill": "绵里藏针",
+   "barSource": "条长估计",
+   "frames": 4,
+   "target": 10,
+   "damage": 311,
+   "count": 1,
+   "impact": 255.2,
+   "source": "飘字",
+   "before": 100,
+   "after": 17.3,
+   "skipHP": false,
+   "tolerance": 3.2,
+   "amount": 255,
+   "powerAt": 244.0
+  },
+  {
+   "t": 261.9,
+   "p": 10,
+   "enter": true,
+   "skill": "贮藏",
+   "status": "强化",
+   "layers": 1
+  },
+  {
+   "t": 268.8,
+   "p": 4,
+   "enter": true,
+   "skill": "捧杀"
+  },
+  {
+   "t": 270.4,
+   "p": 4,
+   "energy": 2
+  },
+  {
+   "t": 277.9,
+   "p": 2,
+   "enter": true
+  },
+  {
+   "t": 282.1,
+   "p": 10,
+   "enter": true,
+   "skill": "寒风吹",
+   "barSource": "生命读数",
+   "target": 2,
+   "damage": 68,
+   "count": 1,
+   "impact": 283.1,
+   "source": "飘字和血量差",
+   "before": 47.15,
+   "after": 34.62,
+   "skipHP": true,
+   "tolerance": 5,
+   "amount": 105.0
+  },
+  {
+   "t": 283.1,
+   "p": 2,
+   "status": "弱化",
+   "layers": 5
+  },
+  {
+   "t": 287.4,
+   "p": 2,
+   "enter": true,
+   "skill": "飞羽"
+  },
+  {
+   "t": 287.4,
+   "p": 10,
+   "status": "强化",
+   "layers": 0
+  },
+  {
+   "t": 287.6,
+   "p": 2,
+   "energy": 5
+  },
+  {
+   "t": 304.6,
+   "p": 2,
+   "enter": true,
+   "skill": "风隐"
+  },
+  {
+   "t": 305.3,
+   "p": 10,
+   "enter": true,
+   "skill": "天洪",
+   "barSource": "生命读数",
+   "target": 2,
+   "damage": 364,
+   "count": 1,
+   "impact": 307.4,
+   "source": "飘字",
+   "before": 34.62,
+   "after": 0.0,
+   "skipHP": true,
+   "tolerance": 5,
+   "amount": 562.5
+  },
+  {
+   "t": 313.4,
+   "p": 1,
+   "enter": true
+  },
+  {
+   "t": 321.4,
+   "p": 10,
+   "enter": true,
+   "skill": "天洪",
+   "barSource": "生命读数",
+   "target": 1,
+   "damage": 335,
+   "count": 1,
+   "impact": 324.4,
+   "source": "血量差",
+   "before": 100.0,
+   "after": 14.76,
+   "skipHP": true,
+   "tolerance": 3.2
+  },
+  {
+   "t": 325.9,
+   "p": 1,
+   "enter": true,
+   "skill": "天光",
+   "barSource": "场下精灵",
+   "frames": 2,
+   "target": 10,
+   "damage": 131,
+   "count": 1,
+   "impact": 327.1,
+   "source": "飘字",
+   "before": 17.3,
+   "after": 0,
+   "skipHP": true,
+   "tolerance": 5
+  },
+  {
+   "t": 331.9,
+   "p": 1,
+   "energy": 7
+  },
+  {
+   "t": 334.0,
+   "p": 11,
+   "enter": true
+  },
+  {
+   "t": 334.0,
+   "p": 11,
+   "status": "强化",
+   "layers": 5,
+   "trait": "旧玩具"
+  },
+  {
+   "t": 355.1,
+   "p": 11,
+   "enter": true,
+   "skill": "叠加态",
+   "status": "强化",
+   "layers": 16
+  },
+  {
+   "t": 355.3,
+   "p": 1,
+   "enter": true,
+   "skill": "愿力冲击",
+   "power": "愿力",
+   "barSource": "条长估计",
+   "frames": 1,
+   "target": 11,
+   "damage": 233,
+   "count": 1,
+   "impact": 357.1,
+   "source": "飘字",
+   "before": 100,
+   "after": 37.0,
+   "skipHP": false,
+   "tolerance": 3.2,
+   "guess": true,
+   "category": 2,
+   "amount": 50.0
+  },
+  {
+   "t": 356.0,
+   "p": 1,
+   "energy": 5
+  },
+  {
+   "t": 366.5,
+   "p": 3,
+   "enter": true
+  },
+  {
+   "t": 374.7,
+   "p": 10,
+   "percent": 0,
+   "source": "场下精灵"
+  },
+  {
+   "t": 378.9,
+   "p": 11,
+   "enter": true,
+   "skill": "透镜实验",
+   "barSource": "生命读数",
+   "target": 3,
+   "damage": 307,
+   "count": 1,
+   "impact": 381.0,
+   "source": "飘字",
+   "before": 70.18,
+   "after": 0.0,
+   "skipHP": true,
+   "tolerance": 5,
+   "guess": true,
+   "amount": 187.5
+  },
+  {
+   "t": 389.1,
+   "p": 0,
+   "enter": true
+  },
+  {
+   "t": 397.2,
+   "p": 11,
+   "enter": true,
+   "skill": "粒子对撞",
+   "barSource": "生命读数",
+   "target": 0,
+   "damage": 111,
+   "count": 1,
+   "impact": 397.6,
+   "source": "飘字和血量差",
+   "before": 92.09,
+   "after": 60.73,
+   "skipHP": true,
+   "tolerance": 5,
+   "guess": true,
+   "amount": 75.0
+  },
+  {
+   "t": 400.2,
+   "p": 0,
+   "enter": true,
+   "skill": "落雷",
+   "barSource": "条长估计",
+   "frames": 7,
+   "target": 11,
+   "damage": 110,
+   "count": 1,
+   "impact": 400.6,
+   "source": "飘字",
+   "before": 37.0,
+   "after": 4.9,
+   "skipHP": false,
+   "tolerance": 5,
+   "guess": true,
+   "amount": 143.75,
+   "cumulative": 343
+  },
+  {
+   "t": 400.4,
+   "p": 0,
+   "energy": 7
+  },
+  {
+   "t": 406.5,
+   "p": 11,
+   "enter": true,
+   "skill": "聚能"
+  },
+  {
+   "t": 409.8,
+   "p": 0,
+   "enter": true,
+   "skill": "闪击折返",
+   "barSource": "片尾推测",
+   "frames": 4,
+   "endEstimate": true,
+   "target": 11,
+   "damage": 24,
+   "count": 2,
+   "impact": 410.9,
+   "source": "飘字",
+   "before": 4.9,
+   "after": 0,
+   "skipHP": true,
+   "tolerance": 5,
+   "guess": true
+  }
+ ],
+ "source": "game-ui"
+}

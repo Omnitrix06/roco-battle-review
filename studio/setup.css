@@ -1,0 +1,37 @@
+#builder{position:fixed;inset:48px 0 0;z-index:2147483601;overflow:auto;color:#152841;background:linear-gradient(#edf4fe,#f7f9fc)}
+.builderInner{width:min(96%,1430px);margin:clamp(10px,3vh,40px) auto}
+#builder button,#builder select,#builder input{background:white;color:#3a526e;border:1px solid #d7e2ef;border-radius:8px;font:inherit;min-width:0}
+#builder button{font-weight:600;padding:8px 14px;transition:background .15s}
+#builder button:hover{border-color:#689ae2;background:#e6f0ff}
+#builder #begin{background:#2567da;border-color:#2567da;padding-inline:22px;color:white}
+#builder #begin:hover{background:#174eab}
+.builderTitle,.builderBottom,.sideTitle,.petHead,.petHead label{display:flex;align-items:center;gap:10px}
+.builderTitle>div,.builderBottom>span{flex:1}
+.builderTitle small{color:#4672ad;font-weight:700;letter-spacing:1px}
+.builderTitle h1{font-size:clamp(21px,1.8vw,30px);margin:1px 0;line-height:1.25}
+.squad{--accent:#2965d6;--wash:#e9f2ff;margin:clamp(14px,2.4vh,32px) auto}
+.awayTeam{--accent:#c35132;--wash:#fff0e9}
+.sideTitle{margin-bottom:9px;color:#61738b;font-size:13px}
+.sideTitle b{border-left:4px solid var(--accent);padding-left:8px;color:#192e4a;font-size:17px}
+.sideTitle span{padding:2px 9px;background:var(--wash);color:var(--accent);font-weight:700;border-radius:6px}
+.teamGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,14px)}
+.member{background:white;padding:clamp(7px,.8vw,15px);border:1px solid #dce5f0;border-radius:15px;display:grid;gap:8px;min-width:0;box-shadow:0 2px 5px #1c365809}
+.member:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.member input,.member select{width:100%}
+#builder .member .species{font-weight:700;color:#183050}
+#builder .member .temper{font-size:13px;padding-inline:4px}
+#builder .member .species:focus,#builder .member select:focus{outline:2px solid var(--accent)}
+.petHead{justify-content:space-between}
+.petHead label{gap:4px;cursor:pointer;color:var(--accent);font-size:13px}
+#builder .petHead input{flex:none;width:15px;height:15px;accent-color:var(--accent);margin:0}
+.face{display:grid;place-items:center;background:var(--wash);color:var(--accent);height:clamp(46px,6.5vh,66px);aspect-ratio:1;border-radius:50%;font-weight:800;font-size:18px}
+.face img{width:96%;height:96%;object-fit:contain}
+.fullHP{font-size:13px;font-weight:700;color:#526782;margin-top:3px}
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#builder .traits button{padding:5px 0;background:#f2f6fb;border:1px solid transparent;color:#5a718e;font-size:13px;font-weight:500}
+#builder .traits button:hover{border-color:var(--accent)}
+#builder .traits .point{color:white;background:var(--accent);font-weight:700}
+.builderBottom span{font-size:13px;color:#745324}
+@media(max-width:1060px){.teamGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.builderTitle,.sideTitle,.builderBottom{flex-wrap:wrap}}
+@media(max-width:620px){.teamGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.builderTitle>div{flex-basis:100%}}
+

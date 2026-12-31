@@ -1,0 +1,188 @@
+/* 视频模式。基准 1600×900，1rem 占画布的 1%。录像区 1248×702，原图全幅显示。 */
+#matchClock,.liveBoard #preview,#fit{display:none}
+@media(min-width:1120px) {
+ .cast .layout:not(.prematch) #player:not(:fullscreen) #fit{display:flex;font-size:13px}
+ html:has(.cast.fitAll:not(.clean) .layout:not(.prematch)){font-size:min(1vw,calc((100dvh - 50px) / 56.25))}
+ .cast #fit[aria-pressed=true]{color:#6ee3ff}
+}
+#preview{font-size:13px;gap:5px}
+@container(max-width:880px){#preview span{display:none}}
+@container(max-width:550px){#preview{display:none}}
+.cast #player{border-radius:0;box-shadow:none;background:#060b14}
+.cast #screen{width:100%;min-height:0;flex:none;aspect-ratio:var(--source-ratio,16/9)}
+.cast #screen.intro{aspect-ratio:16/9}
+.cast #video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
+.cast .selectionBG{object-fit:contain}
+.cast .controls{flex:none}
+.cast #player:fullscreen #screen:not(.intro){aspect-ratio:auto;flex:1}
+.cast #player:fullscreen #screen.intro{aspect-ratio:16/9;width:min(100vw,calc((100dvh - var(--hud))*16/9))}
+.cast .wrap:has(.prematch){width:min(100%,calc((100dvh - var(--hud))*16/9));min-width:0;padding:0}
+.cast footer{display:none}
+.cast #calculator{background:#f9fbff;border:0;padding:16px;margin:0;color:#192c46}
+.cast .petTop:hover{color:inherit}
+.cast #toggleCalc[aria-expanded=true]:hover{background:#1853ad;color:white}
+@media(min-width:960px),print {
+ html:has(.cast){font-size:min(1vw,calc((100dvh - 52px) / 44.625));background:#080e19}
+ .cast{--hud:48px;--gap:.375rem;--side:20.875rem;--light:#ecf4ff;--muted:#a5b6ce;--aqua:#6ee3ff;--hot:#ff9476;background:#080e19;font-size:14px;color:var(--ink);min-height:100dvh}
+ .cast .wrap{width:min(100%,100rem);padding:.375rem}
+ .cast .layout:not(.prematch){grid-template-columns:var(--side) minmax(0,1fr);grid-template-areas:"analysis video" "dock dock"}
+ .cast #screen:not(.intro){max-height:calc(100dvh - var(--hud) - .75rem);min-height:min(31rem,calc(100dvh - var(--hud) - .75rem))}
+ .cast .panel,.cast .dock{border-radius:0;border:none;color:var(--light);box-shadow:none;min-width:0;--accent:var(--aqua);background:linear-gradient(120deg,#16243a,#101a2c)}
+ .cast .panel{contain:size}
+ .cast #allies{grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr))}
+ .cast .dock{padding:0;--accent:var(--hot)}
+ .cast .myhead,.cast .dockhead{display:flex;align-items:center;padding:0 .85rem;gap:.64rem;border:0;position:relative;background:linear-gradient(103deg,#1b475e 0,#1a3049 39%,#16263d 100%);height:2.65rem}
+ .cast .dockhead{height:2.375rem;background:linear-gradient(103deg,#503041 0,#292638 18%,#18273d 43%,#16243a 100%);gap:.8rem}
+ .cast .myhead h2,.cast .dock h2{font-weight:800;color:#fff;gap:.62rem;font-size:1.14rem;letter-spacing:.06em;white-space:nowrap;line-height:1.1}
+ .cast .myhead h2:before,.cast .dock h2:before{height:1.05rem;width:.27rem;transform:skew(-17deg);box-shadow:.37rem 0 color-mix(in srgb,var(--accent) 48%,transparent);background:var(--accent);border-radius:0;margin-right:.16rem}
+ .cast .hearts{gap:.16rem;color:var(--accent)}
+ .cast .hearts .ico{width:.94rem;height:.94rem}
+ .cast .hearts .empty{color:#ffffff24}
+ .cast .power{padding:0;background:none;gap:.56rem;font-size:.865rem;color:#d0dbee;font-weight:500}
+ .cast .power b{color:white;margin:0 .04rem}
+ .cast .power span+span{border-color:#ffffff30;padding-left:.56rem}
+ .cast .myhead .power{margin-left:auto}
+ .cast .power .spent,.cast .power .spent b{color:#ffcb81}
+ .cast #live{font-size:.91rem;border-color:#ffffff30;padding-left:1rem;margin-left:.3rem;gap:.77rem;color:#b1c2d8}
+ .cast #live b{color:white;font-size:1rem}
+ .cast #count{background:none;color:#acbed5;font-size:.84rem;font-weight:500;padding:0}
+ .cast #jump{color:var(--aqua);font-size:.9rem}
+ .cast #toggleCalc{margin-left:auto;min-height:1.7rem;padding:0 .68rem;font-size:.84rem;background:#2b405c;color:#f0f6ff;border-radius:.3rem}
+ .cast #toggleCalc[aria-expanded=true]{background:#275ec8}
+ .cast #toggleCalc:hover{background:#44658b}
+ .cast #jump{margin-left:0}
+ .cast #fieldMark{margin:0;color:#ddc9ff;background:#373057}
+ /* 左侧六个位置，血量和能量数值对齐。 */
+ .cast .panel .ally{position:relative;padding:0 .8rem 0 .35rem;min-width:0;border:0;border-top:1px solid #91b2db22;container-type:normal}
+ .cast .panel .ally:nth-child(even):not(.focused){background-color:#07122330}
+ .cast .panel .ally .petTop{gap:.45rem}
+ .cast .panel .ally .portrait,.cast .petcard .portrait{box-shadow:none;background:none;border:0}
+ .cast .panel .ally .portrait{--face:4.85rem}
+ .cast :is(.ally,.petcard) .portrait img{width:97%;height:97%;filter:drop-shadow(0 .18rem .18rem #0007)}
+ .cast .panel .ally .meters{gap:.42rem;font-size:1rem}
+ .cast .panel .ally .allyname{display:flex;align-items:center;gap:.45rem;line-height:1.25;flex-wrap:nowrap}
+ .cast .allyname b{font-size:1.16rem;letter-spacing:.01em}
+ .cast .panel .ally:not(.focused,.out) .allyname em{display:none}
+ .cast .allyname em,.cast .focused .enemyFace em{color:var(--accent);background:none;font-size:.77rem;line-height:1.3;font-weight:700;padding:0}
+ .cast .focused .allyname em:before{content:"";display:inline-block;vertical-align:.13em;height:.39rem;width:.39rem;background:currentColor;margin-right:.21rem;transform:rotate(45deg)}
+ .cast .meter{gap:.32rem;font-size:.88rem;color:#a3b6d0}
+ .cast .meter>span{font-size:.76rem}
+ .cast .meter b{color:#edf4ff;font-size:.9rem;min-width:5.1rem;letter-spacing:-.02em}
+ .cast .en b{color:#90bcff}
+ .cast .panel .ally.focused{background:linear-gradient(105deg,#16698499,#144461cf 45%,#122c44);box-shadow:inset .21rem 0 var(--accent)}
+ .cast .panel .ally.focused .portrait:before,.cast .petcard.focused:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,#ffffff08 0 .3rem,transparent .3rem .75rem);mask-image:linear-gradient(90deg,#000,transparent)}
+ .cast .panel .ally.focused .portrait:before{inset:-.5rem}
+ .cast :is(.ally,.petcard) .bar{height:1.03rem;border-radius:.22rem;background:#354762}
+ .cast :is(.ally,.petcard) .bar i{background:linear-gradient(90deg,#159e84,#31c696)}
+ .cast :is(.ally,.petcard) .bar.yellow i{background:#de912a}
+ .cast :is(.ally,.petcard) .bar.red i{background:#f35662}
+ .cast .ally .en .bar{height:.49rem;border-radius:.07rem;mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - .11rem),transparent calc(10% - .11rem) 10%)}
+ .cast .ally .en .bar i{background:#609cff}
+ .cast :is(.ally,.petcard) .bar .barPct{font:800 .815rem/1 system-ui;text-shadow:0 1px 2px #092b47aa,0 0 4px #172d4e70;color:white;letter-spacing:.01rem}
+ .cast .ally .allyname .badges{flex:1 1 auto;min-width:0;gap:.18rem;font-size:.8rem}
+ .cast .panel .ally .allyname:has(.condition:nth-child(2)){flex-wrap:wrap;row-gap:.18rem}
+ .cast .panel .ally .allyname:has(.condition:nth-child(2)) .badges{flex-basis:100%;justify-content:flex-start}
+ .cast .ally:has(.condition:nth-child(2)) .meters{gap:.17rem}
+ .cast :is(.ally,.petcard) .condition{font-size:.76rem;padding:.02rem .25rem;border-radius:.18rem}
+ /* 对手连续六栏，宠物和技能固定在同一列。 */
+ .cast #deck{grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+ .cast .petcard{background:none;border:none;border-right:1px solid #a6c8e124;border-radius:0;padding:.5rem .71rem .43rem;min-height:8.875rem;gap:.32rem}
+ .cast .petcard:last-child{border:0}
+ .cast .petcard.focused{background:linear-gradient(110deg,#57303a,#402735 45%,#2e2433);box-shadow:inset 0 .19rem var(--hot)}
+ .cast .petcard .petTop{gap:.46rem;position:relative}
+ .cast .petcard .portrait{--face:3.69rem}
+ .cast .petcard .enemyFace em{bottom:-.09rem;background:#fe946f;color:#251924;padding:0 .3rem;border-radius:.2rem;font-size:.71rem}
+ .cast .petcard .who{gap:.2rem;min-width:0;line-height:1.15}
+ .cast .petcard .who b{font-size:1.105rem;letter-spacing:-.01rem;overflow:hidden;text-overflow:ellipsis}
+ .cast .petcard .nature{font-size:.78rem;color:#bfcee3;background:none;padding:0;line-height:1.12;letter-spacing:0}
+ .cast .petcard .life{gap:.18rem;flex-wrap:nowrap;line-height:1.2;margin:.22rem 0 .26rem;font-size:.84rem;color:#d1deed}
+ .cast .petcard .invest,.cast .petcard .invest.known{color:#aabed5;font-size:.745rem;letter-spacing:-.02em}
+ .cast .petcard .invest.known{color:#8cdffb}
+ .cast .petcard .invest strong{font-weight:600}
+ .cast .petcard .life .hpnum{font-weight:600;font-variant-numeric:tabular-nums}
+ .cast .petcard>.badges{min-height:0;margin:0;font-size:.75rem;justify-content:center;gap:.13rem}
+ .cast .petcard>.badges:empty{display:none}
+ .cast .petcard .badges .usable{color:#88e6ff}
+ .cast .petcard .slots{--sz:2.54rem;gap:.24rem;min-height:0;font-size:.81rem;line-height:1.1}
+ .cast .petcard .slot{gap:.27rem}
+ .cast .petcard .slot img{border-radius:.49rem;box-shadow:0 1px 3px #0004,0 0 0 1px #ffffff30}
+ .cast .petcard .slot span{color:#d2deed;line-height:1.1;font-size:.8rem;letter-spacing:-.035em}
+ .cast .petcard .slot sup{right:0;top:-.2rem;color:white;background:#324764;box-shadow:0 0 0 1px #90a6c9;font-size:.7rem;line-height:1rem;min-width:1rem;border-radius:.3rem}
+ .cast .petcard .unknown{background:#b4d2ff08;border-color:#96b7de30;border-radius:.49rem;color:#798ea959;font:600 1.2rem/1 system-ui}
+ .cast .petcard:has(>.badges:not(:empty)){gap:.14rem}
+ .cast .petcard:has(>.badges:not(:empty)) .slots{--sz:2.14rem}
+ .cast .petcard:has(>.badges:not(:empty)) .slot{gap:.1rem}
+ .cast .ally.out,.cast .petcard.out{color:#8594ab;background:#080f1b65}
+ .cast .out :is(.allyname em,.meter b,.bar .barPct,.life,.nature,.who b,.meter,.invest,.invest.known){color:#889ab2}
+ .cast .out .portrait.defeated img{filter:grayscale(1) brightness(.85);opacity:.62}
+ .cast .out .portrait.defeated:after{background:#152033;color:#bdc9d9;box-shadow:0 0 0 1px #66768d;bottom:.2rem;right:.2rem;width:1.06rem;height:1.06rem;font:500 1rem/1 system-ui}
+ .cast .out .slots{opacity:.68}
+ .cast :is(.ally,.petcard) button:hover .portrait img{filter:drop-shadow(0 0 .3rem #bdf6ff70)}
+ .cast .out button:hover .portrait.defeated img{filter:grayscale(1)}
+}
+
+/* 成片模式与导出使用相同的 16:9 画布。 */
+html:has(.cast.clean){font-size:min(1vw,calc(100dvh / 56.25));background:#060a12;overflow:hidden}
+.cast.clean{display:grid;place-items:center;--hud:0px;min-height:100dvh;overflow:hidden;background:#060a12}
+.cast.clean .wrap{width:100rem;height:56.25rem}
+.cast.clean .wrap:has(.prematch){width:100rem;padding:0}
+.cast.clean :is(.controls,#cover,#toggleCalc,#calculator,#jump,footer){display:none!important}
+.cast.clean #screen{width:100%;aspect-ratio:16/9;min-height:0;max-height:none}
+.cast.clean #matchClock{display:none}
+.cast.clean #count{order:10;margin-left:auto}
+.cast.clean #live{border:none;padding-left:1.1rem}
+.cast.clean .dockhead #theirPower{border-right:1px solid #ffffff30;padding-right:1.2rem}
+.cast.clean.calculating .chosen{outline:none}
+.cast.clean :is(.panel,.dock,#opening){pointer-events:none}
+.cast.clean #player,.cast.clean #screen{cursor:default}
+@media(max-width:959px){
+ #preview{display:none}
+ .cast .wrap{width:100%;padding:0}
+ .cast #screen{max-height:calc(100dvh - var(--hud))}
+}
+@media(min-width:960px),print {
+ .cast #theirPower,.cast .power .spent{background:none}
+ .cast #theirPower{color:#d0dbee}
+ .cast .petcard .slots{min-height:calc(var(--sz) + 1.15rem)}
+ .cast .petcard:has(>.badges:not(:empty)) .slots{min-height:calc(var(--sz) + 1rem)}
+ .cast .petcard .slot:has(.unknown){justify-content:flex-start}
+ .cast .petcard .unknown{color:#8799b779}
+ .cast .petcard .life{letter-spacing:-.02rem}
+ .cast .petcard .life:has(.known){font-size:.81rem}
+ .cast .petcard .invest.known{font-size:.71rem}
+ .cast .petcard .bar .barPct,.cast .ally .bar .barPct{font-size:.83rem}
+ .cast .panel .ally .portrait:not(.defeated) img{filter:drop-shadow(0 0 .44rem #a6d2ff30) drop-shadow(0 .15rem .12rem #0007)}
+}
+/* 未提供游戏首发底图的录像，用我方当前宠物带出看住、避开两组头像。 */
+.cast #opening.matchView{
+ background:radial-gradient(ellipse 40% 70% at 35% 47%,#206084aa,transparent 78%),radial-gradient(ellipse 37% 65% at 85% 38%,#983e364d,transparent 84%),linear-gradient(100deg,#0f2b42 0%,#132a43 47.85%,#7498b677 47.9%,#162337 48%,#251f2e 48.48%,#b77a6c66 48.55%,#271f2c 48.6%,#351f28)!important
+}
+.matchView #duel:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 2cqw,#ffffff06 2cqw 2.08cqw);mask-image:linear-gradient(#000,transparent 53%,#000)}
+.matchView .phaseName{height:8.4%;width:24%;left:38%;font-size:1.67cqw;font-weight:700;background:#091321da;letter-spacing:.12em;color:#f0f7ff}
+.matchView .phaseName span{font-size:1.25cqw;color:#ffd78a}
+.matchView .lineup{width:20.5%;top:19.6%;height:64%;grid-template-rows:repeat(6,5.15cqw)}
+.matchView .home{left:2.4%;--title:#79e6ff}
+.matchView .away{right:2.4%;--title:#ffab8d}
+.matchView .lineup:before{position:absolute;bottom:calc(100% + 1cqw);font-size:1.62cqw;font-weight:800;color:var(--title);padding:0 .75cqw;letter-spacing:.07em}
+.matchView .home:before{content:"我方";left:1.3cqw;border-left:.29cqw solid}
+.matchView .away:before{content:"对手";right:1.3cqw;border-right:.29cqw solid}
+.matchView .teamPet{gap:.7cqw;padding:0 .65cqw;background:#070f1f7d;box-shadow:inset 0 0 0 .08cqw #e5eff825}
+.matchView .teamPet.picked{background:linear-gradient(105deg,#ffd174,#ffebb4);box-shadow:0 0 0 .16cqw #ffdc8c,0 0 1.25cqw #ffc76b44}
+.matchView .teamPet:is(.watch,.avoid){box-shadow:inset 0 0 0 .17cqw var(--hint)}
+.matchView .selInfo{width:12cqw}
+.matchView .selInfo i{background:linear-gradient(90deg,#27b689,#40d9a1)}
+.matchView .matchRibbon{display:grid;grid-template-columns:24cqw 24cqw;grid-template-rows:1fr 1fr;gap:0 2.3cqw;left:23%;top:20%;width:54%;height:63%;background:none;box-shadow:none;padding:0}
+.matchView .lead{grid-row:1/3;flex-direction:column;align-self:center;justify-content:center;gap:3.8cqw;font-size:2.1cqw;position:relative;color:#fff;letter-spacing:.05em;text-shadow:0 .15cqw .35cqw #061526bf}
+.matchView .lead:before,.matchView .lead:after{content:"";position:absolute;top:-2.3cqw;width:19.1cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#52caf733,#75c4ff0a 70%);border:.14cqw solid #7beaff67;box-shadow:inset 0 0 2.2cqw #64ccff1f,0 0 0 .5cqw #85deff0a}
+.matchView .lead:after{border:.18cqw dashed #89dbff40;background:none;transform:scale(1.1);box-shadow:none}
+.matchView .lead img{height:14.5cqw;width:14.5cqw;position:relative;z-index:1;filter:drop-shadow(0 .3cqw .75cqw #001a37aa)}
+.matchView .targets{border:none;display:flex;gap:.5cqw;justify-content:center;align-items:flex-start;position:relative;padding:3.5cqw 0 0 0;min-height:12.9cqw;align-self:center}
+.matchView .targets b{position:absolute;top:0;left:0;width:100%;text-align:center;font-size:1.73cqw;letter-spacing:.09em}
+.matchView .targets b:before,.matchView .targets b:after{content:"";display:inline-block;width:4.4cqw;height:.1cqw;vertical-align:middle;margin:0 .85cqw;background:linear-gradient(90deg,transparent,var(--hint))}
+.matchView .targets b:after{transform:rotate(180deg)}
+.matchView .targets button{width:7.55cqw;flex-direction:column;gap:.55cqw;font-size:1.24cqw}
+.matchView .targets img{width:5.8cqw;height:5.8cqw;border:.13cqw solid color-mix(in srgb,var(--hint) 60%,transparent)}
+.matchView .targets small{display:none}
+.matchView .targets .none{color:#d6d3df55;line-height:6.3cqw}
+.cast #screen.intro:has(.matchView) #cover{top:85%;left:47.5%;width:5cqw;height:5cqw}
+

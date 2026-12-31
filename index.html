@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f6fa">
+<title>水灵篇 · 洛克复盘</title>
+<link rel="icon" href="assets/icons/水灵.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="broadcast.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.4Q5 2 7 3L21 11Q22.5 12 21 13L7 21Q5 22 5 19.6Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5L8 12l11 7z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C11 20 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-9 12-10 13Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="i-break" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8m3 8a3 3 0 1 1-3-3m0 3 9-9m-1 1v4h-4V4z"/></symbol>
+<symbol id="i-guard" viewBox="0 0 24 24"><path d="M12 2c-3 2-5 3-9 4 0 9 3 12 9 16 6-4 9-7 9-16-4-1-6-2-9-4ZM8 12l3 3 5-6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<main class="wrap">
+<div class="layout">
+ <section id="player" aria-label="水灵篇对局录像，无声原片">
+  <div id="screen">
+   <video id="video" poster="assets/poster.jpg" data-video="assets/replay.mp4" preload="metadata" playsinline muted></video>
+   <div id="opening" hidden><img class="selectionBG" alt="" src="assets/lineup.jpg"><div id="duel"></div></div>
+   <button id="cover" aria-label="播放本场"><svg class="ico"><use href="#i-play"/></svg></button>
+   <div id="warning" hidden>视频加载失败，请完整解压后用 Edge 或 Chrome 打开。</div>
+  </div>
+  <div class="controls">
+   <div id="seekbar"><div id="track"><b></b><div id="ticks"></div></div><input aria-label="视频进度" type="range" min="0" max="420.87" step="0.01" value="0" id="seek"><output id="bubble" hidden></output></div>
+   <div class="buttons">
+    <button id="play" aria-label="播放或暂停" title="播放 / 暂停（空格）"><svg class="ico"><use href="#i-play"/></svg></button>
+    <button id="prev" aria-label="上次出招" title="上次出招（[）"><svg class="ico"><use href="#i-prev"/></svg></button>
+    <button id="next" aria-label="下次出招" title="下次出招（]）"><svg class="ico"><use href="#i-next"/></svg></button>
+    <span class="time"><b id="now">00:00</b><span>/</span><span id="duration">07:01</span></span>
+    <div class="phases" role="group" aria-label="复盘阶段"><button id="phaseA" aria-label="阵容分析" title="回到阵容分析">阵容<span>分析</span></button><button id="phaseB" aria-label="实战对决" title="进入对决"><span>实战</span>对决</button></div>
+    <span class="spacer"></span>
+    <button id="introToggle" hidden>看原片</button>
+    <div class="actions"><button id="matchup" title="开局对位" aria-label="开局对位"><svg class="ico"><use href="#i-swap"/></svg><span>开局对位</span></button><button id="results" title="全场反推" aria-label="全场反推"><svg class="ico"><use href="#i-grid"/></svg><span>全场反推</span></button><button id="help" title="复盘说明" aria-label="复盘说明"><svg class="ico"><use href="#i-book"/></svg><span>复盘说明</span></button><button id="save" title="导出战报" aria-label="导出战报"><svg class="ico"><use href="#i-download"/></svg><span>导出战报</span></button></div>
+    <div class="rate"><button id="speed" title="播放速度">1.0×</button><div id="rates" hidden></div></div>
+    <button id="fit" title="缩放到整个窗口，完整显示双方阵容" aria-pressed="false">同屏</button>
+    <button id="preview" title="全屏查看无控件成片，按 P 或 Esc 返回" aria-label="成片预览"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg><span>成片</span></button>
+    <button id="full" aria-label="全屏" title="全屏（F）"><svg class="ico"><use href="#i-expand"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="compactPairs" aria-label="六组开局对位"></section>
+ <aside class="panel" aria-label="我方血量、能量与状态">
+  <div class="myhead"><h2>我方</h2><div id="myhp" class="hearts"></div><button class="power" id="myPower"></button></div>
+  <b id="fieldMark" hidden>场地 · 减速印记×2</b>
+  <div id="allies"></div>
+ </aside>
+ <section class="dock" aria-label="对手技能记录">
+  <div class="dockhead"><h2>对手</h2><div id="theirhp" class="hearts"></div><button class="power" id="theirPower"></button><span id="count" title="已见携带技能"></span><div id="live"></div><button id="toggleCalc" aria-controls="calculator">伤害反推</button><time id="matchClock"></time><button id="jump">下一次出招<svg class="ico"><use href="#i-right"/></svg></button></div>
+  <div id="deck"></div><section id="calculator" aria-label="双向伤害反推" hidden></section>
+ </section>
+</div>
+<footer><span>洛克对战复盘</span><span>点击头像查加点和血量记录　·　点击技能回看出招</span></footer>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div><button id="close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></dialog>
+<script src="engine.js"></script><script src="studio/model.js"></script>
+<script src="assets/auto.js"></script>
+<script>
+if(parent!==window&&location.protocol==="http:"&&parent.reviewSource){
+ window.reviewSource=parent.reviewSource;window.reviewInput=parent.reviewData;
+}
+</script>
+<script src="solver.js"></script><script src="analysis.js"></script><script src="app.js"></script><script src="manual.js"></script>
+</body></html>

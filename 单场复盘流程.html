@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛克王国 · 单场复盘流程</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f6;color:#172e42;font:16px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{max-width:1250px;margin:auto;padding:36px 40px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:23px}
+h1,h2,h3,p,ol{margin:0}
+h1{font-size:34px;letter-spacing:1px;line-height:1.4}
+header p{color:#516979;margin-top:5px;font-size:17px}
+.legend{display:flex;gap:20px;white-space:nowrap}
+.legend b{display:flex;align-items:center;gap:8px;color:#2b475c;font-size:15px}
+.legend b:before{content:"";width:12px;height:12px;background:#087c72;border-radius:50%}
+.legend b+b:before{background:#6845c6}
+.cols{display:grid;grid-template-columns:1.64fr 1fr;gap:20px}
+section,article{border:1px solid #dbe5eb;border-radius:18px;background:#fff}
+section{padding:22px 26px 18px}
+h2{font-size:20px;line-height:1.45}
+.kicker{font-size:14px;font-weight:bold;letter-spacing:1px;color:#08796d;margin-bottom:6px}
+ol{padding:0;list-style:none}
+li{display:grid;grid-template-columns:42px 1fr;gap:16px;position:relative;padding:14px 0}
+li:last-child{padding-bottom:5px}
+li:not(:last-child):before{position:absolute;left:20px;top:48px;bottom:-17px;width:2px;content:"";background:#c9dedf}
+.num{display:grid;place-items:center;position:relative;width:42px;height:42px;background:#087c72;color:white;border-radius:50%;font:700 18px/1 Arial;box-shadow:0 0 0 5px white}
+.ai .num{background:#6845c6}
+h3{font-size:19px;line-height:1.45;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+h3 span{background:#e1f5ee;color:#056c61;padding:2px 8px;font-size:13px;border-radius:5px}
+.ai h3 span{background:#f0ebff;color:#5d3bb5}
+li p,article p{margin-top:4px;color:#435c70}
+aside{display:flex;flex-direction:column;gap:16px}
+article{padding:20px 22px}
+.sample{background:#18334a;color:white;border-color:#18334a}
+.sample .kicker{color:#94dfd2}
+.sample p{color:#c4d6e3;font-size:15px}
+.row{border-top:1px solid #375268;margin-top:12px;padding-top:11px}
+.row b{display:inline-block;font-size:16px}
+time{color:#9fe7db;font:600 15px/1.3 Consolas,monospace;margin-right:14px}
+.row p{margin-top:1px}
+.measure{flex:1}
+.measure h2{margin-bottom:10px}
+.measure p{font-size:15px;margin-top:9px}
+.measure strong{color:#233e55}
+.measure .mark{padding:10px 12px;background:#f0f6f9;border-radius:8px;color:#173c52;font-weight:700}
+footer{margin:16px 4px 0;font-size:14px;color:#536979}
+@media(max-width:960px){main{padding:22px 16px}header{flex-direction:column;align-items:flex-start;gap:10px}.cols{grid-template-columns:1fr}h1{font-size:28px}section,article{padding:17px}li{gap:12px}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:20px}.cols{grid-template-columns:1.64fr 1fr}header{flex-direction:row}}
+</style>
+<main>
+<header>
+ <div><h1>洛克王国 · 单场复盘流程</h1><p>原片留在电脑上。AI 只看存疑的局部截图和精简战报。</p></div>
+ <div class="legend"><b>本地程序</b><b>AI 参与</b></div>
+</header>
+<div class="cols">
+ <section>
+  <div class="kicker">从录像到成片</div>
+  <ol>
+   <li><div class="num">01</div><div><h3>选取一场对局 <span>本地</span></h3>
+    <p>从双方选宠到本局结算。确定开战时间，分出阵容分析和实战两个阶段。</p></div></li>
+   <li><div class="num">02</div><div><h3>按时间记录对战 <span>本地</span></h3>
+    <p>只读游戏界面，忽略作者字幕。识别双方阵容、换宠、出招、伤害和血量，跟踪能量、状态变化、击败及愿力和首领化次数。</p></div></li>
+   <li><div class="num">03</div><div><h3>核对读数，筛出疑点 <span>本地</span></h3>
+    <p>相邻帧、血条及计算器结果有冲突时，先在本机重读。仍有疑点才截取局部画面，否则跳到第 5 步。</p></div></li>
+   <li class="ai"><div class="num">04</div><div><h3>集中复核疑点 <span>AI · 按需</span></h3>
+    <p>一次提交时间点、局部截图、候选读数和冲突原因。AI 给出可见证据和修正建议，看不清就保留“？”。</p></div></li>
+   <li><div class="num">05</div><div><h3>用计算器反推双方配置 <span>本地</span></h3>
+    <p>用实际掉血量和前后百分比反推满血。物理核对物攻与物防，魔法核对魔攻与魔防。用多次命中交叉验证，性格和加点有多解就保留问号。</p></div></li>
+   <li class="ai"><div class="num">06</div><div><h3>分析阵容和胜负手 <span>AI · 精简战报</span></h3>
+    <p>开局只用当时可见的阵容，标出我方谁看住谁、谁要避开谁。实战按时间点指出突破口、要保住的宠物和关键换宠。</p></div></li>
+   <li><div class="num">07</div><div><h3>生成复盘与成片 <span>本地</span></h3>
+    <p>片头显示对位，实战同步血量、状态和已见技能，倒下的头像变灰。保存 JSON 存档、战报和 16∶9 MP4。</p></div></li>
+  </ol>
+ </section>
+ <aside>
+  <article class="sample">
+   <div class="kicker">白河愁 · 第一场　／　已有战报示例</div>
+   <h2>14 次攻击，4 处伤害待核实</h2>
+   <p>10 次已用于攻防反推。其余 4 处可交给 AI 复核。</p>
+   <div class="row"><time>01:34.2</time><b>鸣沙陷阱</b><p>只读到技能名，能否看到有效伤害？</p></div>
+   <div class="row"><time>02:56.9</time><b>天洪</b><p>71 点是否属于本段命中？核对前后血量。</p></div>
+   <div class="row"><time>03:57.2</time><b>灵媒</b><p>核对飘字 105 和血条从 40% 到 17% 的变化。</p></div>
+   <div class="row"><time>06:50.9</time><b>全力撞击</b><p>连续出现 8、16、24、29。区分累计值和单段值，避免把溢出伤害当成实际掉血。</p></div>
+  </article>
+  <article class="measure">
+   <div class="kicker">单场用量 · 测试方法</div>
+   <h2>分开记录复核和分析的消耗</h2>
+   <p><strong>A　开始前</strong>　开发和调试结束后，记录本周已用百分比与重置时间。</p>
+   <p><strong>B　疑点复核后</strong>　记录读数、疑点数量和提交的截图数。没有疑点就跳过 AI 复核。</p>
+   <p><strong>C　分析和导出后</strong>　等用量刷新，再记一次。期间尽量避免同账号运行其他任务。</p>
+   <p class="mark">复核阶段 B − A　·　分析与导出 C − B<br>单场观测变化 = C − A（百分点）</p>
+   <p>同一计费周期内比较。若读数不变，写“未观察到变化”。账户读数有取整和刷新延迟，不能据此断言零消耗。</p>
+  </article>
+ </aside>
+</div>
+<footer>流程设计稿　·　现有工具支持本地识别、计算和导出。疑点自动打包、AI 复核与分析回填尚待接入。示例取自已有战报，本次未重跑。</footer>
+</main>
+</html>

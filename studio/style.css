@@ -1,0 +1,13 @@
+*{box-sizing:border-box} :host{font:14px/1.5 "Microsoft YaHei",sans-serif;color:#d8e5f2;--ink:#101a29;--line:#374559;--gold:#ffd780}
+[hidden]{display:none!important}#bar,aside,iframe{position:fixed;z-index:2147483600;left:0;right:0;top:0}
+#bar,header,.row,.entry,.team{display:flex;gap:6px;align-items:center}#bar,header{height:48px;padding:6px 14px;background:var(--ink);border-bottom:1px solid var(--line)}
+#bar strong,header strong{color:var(--gold);font-size:16px;margin-right:9px;white-space:nowrap}#msg,.entry span,header strong{flex:1}#msg,.entry span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#bfcee2}
+iframe{border:0;top:48px;width:100%;height:calc(100dvh - 48px);background:#0c1625}
+button,input,select{font:inherit;color:inherit;background:#202e44;border:1px solid var(--line);padding:5px 8px;border-radius:7px;min-width:0}button{cursor:pointer;white-space:nowrap;font-size:13px}button:hover,.on{background:#2e5774;border-color:#6abee8}button:disabled{opacity:.5}.gold{color:#1c2533;background:var(--gold);font-weight:700}.gold:hover{background:#ffbc43}
+aside{left:auto;width:min(555px,100vw);height:100dvh;background:#131f31;box-shadow:-14px 0 60px #0008}#body{padding:0 16px 20px;overflow:auto;height:calc(100% - 48px)}
+summary{cursor:pointer;color:var(--gold);margin:10px 0;font-weight:600}details{border-bottom:1px solid var(--line);padding:4px 0 14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;color:#a1b7ce;font-size:13px}
+.team input[type=text],.team input[list]{flex:1;width:50%;color:white}.team input[type=number]{width:64px;color:white}input[type=radio]{margin:0}
+#intro{width:85px;margin:14px 12px 0 0}label:not(.check)>input:not(#intro),label select{display:block;width:100%;margin-top:3px;color:#edf3ff}
+p{font-size:13px;color:#afc6dd}#error{color:#ffd091;position:sticky;bottom:0;background:#131f31}.row{margin-top:12px}.entry{padding:5px;border-bottom:1px solid var(--line)}.entry button{font-size:12px}
+@media(max-width:850px){#bar{padding:4px;overflow-x:auto}#bar strong,#msg{display:none}#bar button{padding:5px;font-size:12px;min-width:fit-content}.cols{gap:6px}#line{grid-template-columns:1fr}}
